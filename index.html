@@ -40,9 +40,10 @@
 
   <main>
     <header class="intro">
-      <h1>Bala Vighnesh Reddy</h1>
+      <h1>Hi, I'm Bala.</h1>
       <p class="headline">ML engineer · RL post-training, agents, LLM inference, speech</p>
-      <p>I'm an ML engineer at Aiverbalyze, where I train and evaluate speech recognition models and build real-time voice agents. Outside work I run experiments on LLMs, one question at a time, and write down what the numbers say.</p>
+      <p>I like to understand things by building them. I wanted to understand inference, not just call it, so I built an engine one bottleneck at a time. I wanted to see what reinforcement learning actually teaches a model, so I build the environments and rewards myself and train small models to find out.</p>
+      <p>By day I'm an ML engineer at Aiverbalyze, where I train speech recognition for 12 Indic languages and build voice agents that answer in about a second.</p>
       <p class="social">
         <a href="https://github.com/Makireddyvighnesh">github</a>
         <a href="https://huggingface.co/makireddyvighnesh">huggingface</a>
@@ -53,14 +54,13 @@
     </header>
 
     <section class="experiments">
-      <h2>Experiments</h2>
-    <article class="exp">
-      <p class="meta"><span class="id">EXP-04</span> RL · agents · LFM2.5-2.6B · 1× L4</p>
-      <h3>Data-analysis agent: LFM2.5 + GRPO</h3>
-      <p class="q">Does RL across several agent harnesses transfer to harnesses the model never saw?</p>
-      <p>Each task gives the agent Kaggle data files and a question; it explores them with code in a sandbox and writes one answer, which a grader checks. GRPO with a fresh LoRA on the frozen FP8 base, trained on Pi, mini-swe-agent, Codex CLI and Prime Agent. OpenCode and Claude Code held out. 24k context.</p>
-      <p class="result"><b class="num">54.0 vs 48.8</b> on held-out Claude Code. Above the reference multi-harness results on all four shared harnesses, within 1-attempt noise (about ±3 points).</p>
-      <p class="links"><a href="https://github.com/Makireddyvighnesh/lfm2.5-data-agent-grpo">code + results</a></p>
+      <h2>Things I built, and what they taught me</h2>
+
+      <article class="exp">
+        <h3><a href="https://github.com/Makireddyvighnesh/lfm2.5-data-agent-grpo">Data-analysis agent: LFM2.5 + GRPO</a></h3>
+        <p class="meta">RL · agents · LFM2.5-2.6B · one L4</p>
+        <p>I trained LFM2.5-2.6B as a data-analysis agent across four different agent harnesses, all on one GPU, and held two more out. It beat the reference multi-harness results on all four shared ones, including the two it never trained on: <b class="num">54.0</b> vs 48.8 on Claude Code.</p>
+        <p class="lesson">What I learned: reward efficiency only on correct answers, and punish made-up tools. Invented tool calls fell from about 3 to 0.02 per rollout.</p>
       <details class="data">
         <summary>Data and notes</summary>
         <div class="story">
@@ -87,19 +87,18 @@
                     <div class="bar" title="Mine: 56.8"><span class="track"><i style="--v:86.6%"></i><b>56.8</b></span></div>
                   </div></div>
               </figure>
+          <p>Each task gives the agent Kaggle data files and a question; it explores them with code in a sandbox and writes one answer, which a grader checks. Trained on Pi, mini-swe-agent, Codex CLI and Prime Agent; OpenCode and Claude Code held out. The margins are within 1-attempt noise (about ±3 points).</p>
           <p>Everything ran on a single L4: vLLM with FP8 weights and the trainer share the GPU, with async generation and truncated importance sampling to correct for stale samples and the FP8 sampler. Context was 24k, against 128k in the reference blog.</p>
           <p>The reward only pays for efficiency on correct answers: fewer tool calls, a smaller context, reading slices instead of whole files, and no invented tools. Invented-tool calls fell from about 3 to 0.02 per rollout, and training stayed stable for all 183 updates.</p>
         </div>
       </details>
-    </article>
+      </article>
 
-    <article class="exp">
-      <p class="meta"><span class="id">EXP-03</span> inference · Qwen3-4B FP8 · 1× L4</p>
-      <h3>Mini LLM inference engine</h3>
-      <p class="q">What does each serving technique actually fix, measured on the metric it targets?</p>
-      <p>An engine built up from a plain decode loop, one technique at a time: KV cache, continuous batching, paged KV with Triton, CUDA graphs, prefix cache, mixed batching. Checked token for token against Hugging Face.</p>
-      <p class="result"><b class="num">up to 19×</b> on the targeted metric. 370 tok/s at batch 16 with CUDA Graph decode, against 229 for Hugging Face <code>generate()</code>.</p>
-      <p class="links"><a href="https://github.com/Makireddyvighnesh/mini-inference-engine">code + benchmarks</a></p>
+      <article class="exp">
+        <h3><a href="https://github.com/Makireddyvighnesh/mini-inference-engine">A mini LLM inference engine</a></h3>
+        <p class="meta">inference · Qwen3-4B FP8 · one L4</p>
+        <p>I wanted to understand inference, not just call it. So I built an engine from a plain decode loop up, adding one technique at a time and measuring the exact metric it should fix.</p>
+        <p class="lesson">What I learned: the biggest gains were in latency, not raw speed. Mixed batching cut the worst stall <b class="num">19×</b> and continuous batching cut time to first token 17×, while paged KV with Triton gave 2.3× throughput.</p>
       <details class="data">
         <summary>Data and notes</summary>
         <div class="story">
@@ -112,18 +111,17 @@
                 <div class="bar" title="Prefix cache: 1,481 → 114 ms to first token"><span class="lbl">Prefix cache<small>1,481 → 114 ms to first token</small></span><span class="track"><i style="--v:68.4%"></i><b>13×</b></span></div>
                 <div class="bar" title="Mixed batching: 3.26 → 0.17 s worst stall"><span class="lbl">Mixed batching<small>3.26 → 0.17 s worst stall</small></span><span class="track"><i style="--v:100.0%"></i><b>19×</b></span></div>
               </figure>
+          <p>Built from a plain decode loop up: KV cache, continuous batching, paged KV with Triton, CUDA graphs, prefix cache, mixed batching. With CUDA Graph decode it serves 370 tok/s at batch 16, against 229 for Hugging Face <code>generate()</code>. Every engine was checked token for token against Hugging Face.</p>
           <p>Four fused Triton kernels cut 8K-token prefill by 23%. All scheduling policies produce identical outputs.</p>
         </div>
       </details>
-    </article>
+      </article>
 
-    <article class="exp">
-      <p class="meta"><span class="id">EXP-02</span> RL environments · Qwen2.5-1.5B · 2× T4</p>
-      <h3>Telugu RL environments + GRPO</h3>
-      <p class="q">Can a small model get better at Telugu through an environment I built?</p>
-      <p>OpenEnv environments for transliteration, OCR, ASR and translation, from open datasets (Aksharantar, FLEURS, Samanantar and others). Each grades against a hidden reference and blocks reward hacking: empty, looping or ballooning answers score zero. 1,000 GRPO steps with LoRA.</p>
-      <p class="result"><b class="num">4.6% → 29.1%</b> exact match on all 10,260 Aksharantar test words.</p>
-      <p class="links"><a href="https://github.com/Makireddyvighnesh/telugu-rl-envs">code</a> <a href="https://huggingface.co/makireddyvighnesh/Qwen2.5-1.5B-Instruct-telugu-translit-grpo">model</a></p>
+      <article class="exp">
+        <h3><a href="https://github.com/Makireddyvighnesh/telugu-rl-envs">Teaching a small model Telugu with RL</a></h3>
+        <p class="meta">RL environments · Qwen2.5-1.5B · <a href="https://huggingface.co/makireddyvighnesh/Qwen2.5-1.5B-Instruct-telugu-translit-grpo">model</a></p>
+        <p>I built RL environments for Telugu (transliteration, OCR, ASR, translation) that grade against a hidden reference, then trained a 1.5B model through one. Transliteration exact match went from 4.6% to <b class="num">29.1%</b>.</p>
+        <p class="lesson">What I learned: the environment has to block reward hacking. Empty, looping or ballooning answers score zero.</p>
       <details class="data">
         <summary>Data and notes</summary>
         <div class="story">
@@ -140,42 +138,23 @@
                     <div class="bar" title="GRPO: 0.204"><span class="track"><i style="--v:37.3%"></i><b>0.204</b></span></div>
                   </div></div>
               </figure>
+          <p>Environments for transliteration, OCR, ASR and translation, built on OpenEnv from open datasets (Aksharantar, FLEURS, Samanantar and others). Qwen2.5-1.5B-Instruct, LoRA, 1,000 GRPO steps on 2×T4, evaluated on all 10,260 Aksharantar test words.</p>
         </div>
       </details>
-    </article>
+      </article>
 
-    <article class="exp">
-      <p class="meta"><span class="id">EXP-01</span> RL · Qwen3-4B · QLoRA</p>
-      <h3>Text-to-SQL with SFT + GRPO</h3>
-      <p class="q">SFT writes SQL that looks right. Does an execution reward make it return the right rows?</p>
-      <p>9,000+ chain-of-thought SQL examples generated and validated with DeepSeek, 4-bit QLoRA fine-tuning, then GRPO with a reward that executes each query.</p>
-      <p class="result"><b class="num">+10%</b> pass@1 over the SFT model. 86.7% pass@4 on Spider, 70.7% on BIRD.</p>
-    </article>
+      <article class="exp">
+        <h3>Text-to-SQL that actually runs</h3>
+        <p class="meta">RL · Qwen3-4B · SFT + GRPO</p>
+        <p>Fine-tuning teaches a model to write SQL that <em>looks</em> right. But a query is only right if it runs and returns the right rows. So after SFT, I trained Qwen3-4B with GRPO using a reward that executes each query.</p>
+        <p class="lesson">What I learned: the execution reward improved pass@1 by <b class="num">10%</b> over SFT alone, reaching 86.7% pass@4 on Spider and 70.7% on BIRD.</p>
+      </article>
     </section>
 
-    <section class="worklog">
-      <h2>Work log</h2>
-
-      <details class="log">
-        <summary><span class="when">2026–now</span><span><b>ML Engineer, Aiverbalyze.</b> ASR for 12 Indic languages, and a voice-to-voice pipeline under ~1.2 s at p95.</span></summary>
-        <div class="story">
-          <p>I fine-tuned a FastConformer RNN-T model (Nemotron ASR 3.5) across 12 Indic languages to 19.2% average OIWER, on synthetic domain data I generated and curated. Error analysis showed Malayalam drifting into other languages mid-sentence, and masked language-token conditioning fixed it, improving Malayalam by about 40%.</p>
-          <p>For the voice-to-voice pipeline (speech in, LLM, speech out) I added barge-in, so the agent stops the moment the user talks, plus turn triggering and streaming preprocessing (DeepFilterNet, Silero VAD, utterance segmentation).</p>
-        </div>
-      </details>
-      <details class="log">
-        <summary><span class="when">2025–26</span><span><b>Computer Vision Intern, BigThinx.</b> Body segmentation and pose from two photos, for fashion.</span></summary>
-        <div class="story">
-          <p>A segmentation and pose pipeline (U²-Net, P3M-Net, DWPose, MediaPipe). I tested SMPL for 3D body meshes from sparse views, which changed the approach for loose clothing. Low-light enhancement with LLFormer improved the pipeline by 30%, served live through Gradio.</p>
-        </div>
-      </details>
-      <details class="log">
-        <summary><span class="when">2025</span><span><b>AI/ML Intern, IF MedTech.</b> Medical imaging models on small datasets.</span></summary>
-        <div class="story">
-          <p>A ViT fine-tuned on limited data and quantized to INT8 at 89% accuracy. Faster R-CNN and DeepLabV3 for anatomy detection and segmentation (0.64 IoU). A RAG assistant over a medical reference book with Llama 3 8B.</p>
-        </div>
-      </details>
-      <div class="log static"><span class="when">2021–25</span><span><b>B.Tech in Computer Science, IIIT Manipur.</b></span></div>
+    <section class="work">
+      <h2>At work</h2>
+      <p>At Aiverbalyze I fine-tuned a FastConformer RNN-T model across 12 Indic languages. Error analysis showed Malayalam drifting into other languages mid-sentence; masked language-token conditioning fixed it and improved Malayalam by about 40%. I also built barge-in and turn-taking for a real-time voice-to-voice pipeline that answers in under ~1.2 s at p95.</p>
+      <p>Before that I interned in computer vision at BigThinx and medical imaging at IF MedTech, after a B.Tech in Computer Science at IIIT Manipur. The details are in my <a href="resume.pdf">resume</a>.</p>
     </section>
 
     <footer>
