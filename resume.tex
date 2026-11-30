@@ -1,0 +1,98 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=0.45in,bottom=0.45in,left=0.55in,right=0.55in]{geometry}
+\usepackage{tgtermes}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\definecolor{sub}{gray}{0.40}
+\definecolor{lnk}{RGB}{30,80,200}
+\titleformat{\section}{\centering\large\bfseries}{}{0em}{\MakeUppercase}[\vspace{-4pt}\titlerule]
+\titlespacing{\section}{0pt}{12pt}{6pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=1.5pt,topsep=3pt,parsep=0pt,after=\vspace{6pt},label=\textbullet}
+\newcommand{\role}[4]{\textbf{\large #1}\hfill\textbf{#2}\\{\color{sub}\textbf{#3}}#4\vspace{-2pt}}
+\newcommand{\proj}[3]{\textbf{\large #1}\ {\color{sub}: #2}\hfill{\color{lnk}#3}\vspace{-2pt}}
+\newcommand{\gh}[2]{\href{#1}{#2}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries M. Bala Vighnesh Reddy}\\[3pt]
+{\small +91-9550057396 \ $|$ \ \href{mailto:makireddyvighnesh@gmail.com}{\color{lnk}makireddyvighnesh@gmail.com} \ $|$ \ \href{https://www.linkedin.com/in/makireddy-bala-vighnesh-324278253}{\color{lnk}LinkedIn} \ $|$ \ \href{https://github.com/Makireddyvighnesh}{\color{lnk}GitHub} \ $|$ \ \href{https://makireddyvighnesh.github.io/}{\color{lnk}makireddyvighnesh.github.io}}
+\end{center}
+
+\section{Education}
+\textbf{\large Indian Institute of Information Technology, Manipur}\hfill\textbf{Nov 2021 -- Apr 2025}\\
+\textit{Bachelor of Technology in Computer Science and Engineering}
+
+\section{Work Experience}
+\role{Machine Learning Engineer}{May 2026 -- Present}{Aiverbalyze Technologies Private Limited}{}
+\begin{itemize}
+\item Trained and fine-tuned a multilingual \textbf{Indic ASR system} based on the \textbf{Nemotron ASR 3.5 / FastConformer RNN-T architecture} across \textbf{12 Indic languages}, achieving an average \textbf{OIWER of 19.2\%}.
+\item Enhanced an existing \textbf{STT inference pipeline} with \textbf{on-the-fly audio preprocessing}, \textbf{DeepFilterNet}, \textbf{Silero VAD v6}, and utterance segmentation to improve robustness for real-time voice interactions using an offline ASR model.
+\item Improved the existing voice-to-voice pipeline (STT $\rightarrow$ LLM $\rightarrow$ TTS) with \textbf{barge-in and interruption handling}, including cancellation of active \textbf{LLM generation and TTS playback} when user speech is detected.
+\item Generated and curated \textbf{domain-specific synthetic multilingual datasets} for ASR fine-tuning, performed \textbf{WER/error analysis}, and implemented \textbf{masked language-token conditioning} to reduce cross-language confusion, improving \textbf{Malayalam ASR performance by approximately 40\%}.
+\end{itemize}
+
+\role{Computer Vision Intern}{Aug 2025 -- Feb 2026}{BigThinx, Bengaluru}{}
+\begin{itemize}
+\item Built a fashion-domain computer vision pipeline combining \textbf{U$^2$-Net}, \textbf{P3M-Net}, \textbf{DWPose}, and \textbf{MediaPipe} for foreground segmentation and pose estimation on 2-view image inputs.
+\item Tested the \textbf{SMPL parametric body model} for 3D body mesh estimation from sparse 2D observations, and used the findings to refine the pipeline direction for loose-fitting garments.
+\item Enhanced low-resolution and low-light inputs using \textbf{LLFormer} and \textbf{KANT}, improving the existing pipeline performance by \textbf{30\%}; deployed the system on a VM with a \textbf{Gradio} interface for real-time inference.
+\end{itemize}
+
+\role{AI/ML Intern}{Jan 2025 -- May 2025}{IF MedTech, Navi Mumbai}{}
+\begin{itemize}
+\item Fine-tuned a \textbf{Vision Transformer (ViT)} on a limited medical imaging dataset and quantized it to \textbf{INT8}, achieving \textbf{89\% accuracy} with reduced model size and inference time.
+\item Built medical image workflows using \textbf{Faster R-CNN} for anatomical region detection and \textbf{DeepLabV3} for semantic segmentation, reaching \textbf{0.64 IoU} on limited annotated data.
+\item Implemented a medical \textbf{RAG application} over a reference book using vector embeddings and \textbf{Llama3-8B} for context-grounded query answering.
+\end{itemize}
+
+\section{Projects}
+\proj{Multi-Harness RL for a Data-Analysis Agent}{LFM2.5-2.6B, GRPO, LoRA, vLLM (FP8)}{\gh{https://github.com/Makireddyvighnesh/lfm2.5-data-agent-grpo}{GitHub}}
+\begin{itemize}
+\item Trained \textbf{LiquidAI LFM2.5-2.6B} with \textbf{GRPO} (LoRA on a frozen FP8 base) as a data-analysis agent across \textbf{4 agent harnesses} (Pi, mini-swe-agent, Codex CLI, Prime Agent), with vLLM sampling and training sharing a \textbf{single NVIDIA L4}.
+\item Exceeded the reference multi-harness RL results on \textbf{all 4 shared harnesses} with a \textbf{5$\times$ smaller context} (24k vs 128k), including \textbf{2 held-out harnesses}: Claude Code \textbf{54.0 vs 48.8}, OpenCode \textbf{52.0 vs 49.6} pass@1 on test250.
+\item Used \textbf{truncated importance sampling} for async and FP8 sampler mismatch, \textbf{DAPO dynamic sampling}, and a correctness-gated efficiency reward; invented tool calls fell from \textbf{$\sim$3 to 0.02 per rollout} over 183 stable updates.
+\end{itemize}
+
+\proj{Mini LLM Inference Engine}{PyTorch, Triton, CUDA Graphs, Qwen3-4B FP8}{\gh{https://github.com/Makireddyvighnesh/mini-inference-engine}{GitHub}}
+\begin{itemize}
+\item Built an inference engine for \textbf{Qwen3-4B (FP8) on one NVIDIA L4} from a plain decode loop up: KV cache, \textbf{continuous batching}, \textbf{paged KV}, \textbf{CUDA Graphs}, \textbf{prefix caching} and \textbf{chunked prefill}, each measured on the metric it targets.
+\item Cut time to first token by \textbf{17$\times$} (continuous batching) and \textbf{13$\times$} (prefix cache), worst pause by \textbf{19$\times$} (chunked prefill), and time per token by \textbf{2.5$\times$} (CUDA Graphs).
+\item Matched \textbf{vLLM and SGLang} on single-request decode (\textbf{22.6 ms/token} vs 23.9 / 22.8), \textbf{3$\times$ faster than HF generate()}; wrote \textbf{Triton kernels} (FP8 matmul at 1.02$\times$ SGLang; fused norm/SiLU/RoPE, 10--23\% faster prefill), token-exact vs HF.
+\end{itemize}
+
+\proj{Telugu RL Environments and Distillation}{OpenEnv, TRL, GRPO, On-Policy Distillation}{\gh{https://github.com/Makireddyvighnesh/telugu-rl-envs}{GitHub} \ $|$ \ \gh{https://huggingface.co/makireddyvighnesh/Qwen2.5-1.5B-Instruct-telugu-translit-grpo}{Model}}
+\begin{itemize}
+\item Built \textbf{OpenEnv RL environments} for Telugu transliteration, OCR, ASR and translation from open datasets, with hidden-reference grading and \textbf{reward-hacking guards}.
+\item Trained \textbf{Qwen2.5-1.5B-Instruct with GRPO} (LoRA, 1,000 steps on 2$\times$T4): exact match \textbf{4.6\% $\rightarrow$ 29.1\%} on 10,260 Aksharantar test words, beating a \textbf{7B base model} (13.7\%).
+\item Distilled it \textbf{on-policy into Qwen2.5-0.5B} (\textbf{24.6\%} exact match) and used token-level teacher log-probs to show why OPD beats GRPO at small scale (\textbf{15.3\% vs 3.4\%} at 200 steps).
+\end{itemize}
+
+\proj{Text-to-SQL Research}{Qwen3-4B-Instruct, DeepSeek, QLoRA, GRPO, Tinker API}{}
+\begin{itemize}
+\item Generated and validated \textbf{9,000+ Chain-of-Thought SQL examples} for Spider and BIRD using reasoning traces from \textbf{DeepSeek}.
+\item Performed \textbf{supervised fine-tuning (SFT)} of \textbf{Qwen3-4B} using \textbf{4-bit QLoRA}, then applied \textbf{GRPO} with execution-based rewards, improving \textbf{pass@1 by 10\%} over the SFT checkpoint; \textbf{86.7\% pass@4} on Spider dev and \textbf{70.7\% pass@4} on BIRD dev.
+\end{itemize}
+
+\section{Tech Skills}
+\begin{itemize}
+\item \textbf{Languages \& Frameworks:} Python, C/C++, TypeScript, JavaScript, FastAPI, Flask, Node.js, React.js
+\item \textbf{LLM Training \& Inference:} GRPO, DAPO, On-Policy Distillation, TRL, OpenEnv, vLLM, Triton, CUDA Graphs, FP8, LoRA, QLoRA, Unsloth
+\item \textbf{AI/ML:} PyTorch, HuggingFace Transformers, LLMs, RAG, VectorDB, LangChain, LlamaIndex, ASR, WER Analysis
+\item \textbf{Computer Vision:} ViT, Faster R-CNN, DeepLabV3, YOLOv8, EasyOCR, MediaPipe, U$^2$-Net, P3M-Net, segmentation, detection, pose estimation
+\item \textbf{MLOps \& Tools:} Docker, Docker Compose, Git, GitHub, Gradio, Ollama, OpenRouter, MongoDB, MySQL, GCP
+\end{itemize}
+
+\section{Certifications}
+\begin{itemize}
+\item Generative AI with Large Language Models -- DeepLearning.AI (2024)
+\item Neural Networks and Deep Learning -- DeepLearning.AI / Coursera (2024)
+\end{itemize}
+
+\end{document}
