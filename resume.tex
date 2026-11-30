@@ -1,0 +1,88 @@
+% Compile with xelatex (uses the Lato font)
+\documentclass[a4paper,10pt]{article}
+\usepackage[top=0.5in,bottom=0.45in,left=0.6in,right=0.6in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Lato}[UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Path=/usr/share/fonts/truetype/lato/,Extension=.ttf]
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\raggedbottom
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\setlength{\parindent}{0pt}
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{sub}{HTML}{6B6B6B}
+\definecolor{acc}{HTML}{1F4E9C}
+\definecolor{rule}{HTML}{CFCFCF}
+\color{ink}
+\titleformat{\section}{\normalsize\bfseries\color{acc}}{}{0em}{\addfontfeatures{LetterSpace=8}\MakeUppercase}[\vspace{2pt}{\color{rule}\titlerule[0.5pt]}]
+\titlespacing{\section}{0pt}{15pt}{8pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=3pt,topsep=4pt,parsep=0pt,after=\vspace{9pt},label={\color{sub}\textbullet}}
+\newcommand{\entry}[3]{{\fontsize{11}{13}\selectfont\textbf{#1}}\ \ {\color{sub}#2}\hfill{\color{sub}#3}}
+\newcommand{\lnk}[2]{\href{#1}{\color{acc}#2}}
+\begin{document}
+\fontsize{10}{13.2}\selectfont
+
+{\fontsize{22}{26}\selectfont\bfseries M. Bala Vighnesh Reddy}\\[4pt]
+{\color{sub}ML Engineer \,·\, RL post-training, agents, LLM inference, speech}\hfill
+\lnk{mailto:makireddyvighnesh@gmail.com}{Email}\ \ {\color{rule}|}\ \ \lnk{tel:+919550057396}{Phone}\ \ {\color{rule}|}\ \ \lnk{https://www.linkedin.com/in/makireddy-bala-vighnesh-324278253}{LinkedIn}\ \ {\color{rule}|}\ \ \lnk{https://github.com/Makireddyvighnesh}{GitHub}\ \ {\color{rule}|}\ \ \lnk{https://makireddyvighnesh.github.io/}{Portfolio}
+
+\section{Skills}
+\begin{tabular}{@{}l@{\hspace{12pt}}l@{}}
+\textbf{Post-training} & GRPO, on-policy distillation, SFT, LoRA/QLoRA, reward design, RL environments, evals\\[2pt]
+\textbf{LLM stack} & PyTorch, Hugging Face, TRL, vLLM, OpenEnv, Triton, FP8/INT8 quantization\\[2pt]
+\textbf{Engineering} & Python, C/C++, TypeScript, FastAPI, Docker, Git, GCP, Gradio\\[2pt]
+\textbf{Speech \& Vision} & ASR (RNN-T, FastConformer), VAD, WER analysis, ViT, detection, segmentation
+\end{tabular}
+
+\section{Experience}
+\entry{Machine Learning Engineer}{Aiverbalyze Technologies}{May 2026 -- Present}
+\begin{itemize}
+\item Fine-tuned Nemotron ASR 3.5 (FastConformer RNN-T) for 12 Indic languages, \textbf{19.2\%} average OIWER.
+\item Found through WER analysis that Malayalam was being confused with other languages; cut its error \textbf{$\sim$40\%} with masked language-token conditioning and synthetic domain data.
+\item Added DeepFilterNet, Silero VAD and barge-in to the voice pipeline, so the agent stops generating and speaking the moment the user talks.
+\end{itemize}
+
+\entry{Computer Vision Intern}{BigThinx, Bengaluru}{Aug 2025 -- Feb 2026}
+\begin{itemize}
+\item Built a two-photo person segmentation and pose pipeline with U\textsuperscript{2}-Net, P3M-Net, DWPose and MediaPipe.
+\item Improved performance by \textbf{30\%} on low-light, low-resolution inputs with LLFormer and KANT; served via Gradio.
+\end{itemize}
+
+\entry{AI/ML Intern}{IF MedTech, Navi Mumbai}{Jan 2025 -- May 2025}
+\begin{itemize}
+\item Fine-tuned a ViT on a small medical dataset and quantized it to INT8 (\textbf{89\%} accuracy); built Faster R-CNN and DeepLabV3 workflows (\textbf{0.64} IoU).
+\end{itemize}
+
+\section{Projects}
+\entry{Data-Analysis Agent with GRPO}{LFM2.5-2.6B}{\lnk{https://github.com/Makireddyvighnesh/lfm2.5-data-agent-grpo}{GitHub}}
+\begin{itemize}
+\item Trained LFM2.5-2.6B with GRPO to answer data questions by writing and running code in a sandbox, with vLLM and the trainer sharing one L4 GPU.
+\item Designed the reward so a correct answer always wins; penalizing made-up tools cut them from \textbf{3 to 0.02} per rollout.
+\item Beat the baseline on unseen harnesses at 5$\times$ less context: \textbf{54.0} vs 48.8 (Claude Code), \textbf{52.0} vs 49.6 (OpenCode).
+\end{itemize}
+
+\entry{Telugu RL Environments + Distillation}{Qwen2.5}{\lnk{https://github.com/Makireddyvighnesh/telugu-rl-envs}{GitHub}\ \ {\color{rule}|}\ \ \lnk{https://huggingface.co/makireddyvighnesh/Qwen2.5-1.5B-Instruct-telugu-translit-grpo}{Model}}
+\begin{itemize}
+\item Built OpenEnv environments for Telugu transliteration, OCR, ASR and translation, that block reward hacking.
+\item GRPO took a 1.5B model from 4.6\% to \textbf{29.1\%} exact match, beating a 7B base; on-policy distilled to 0.5B (\textbf{24.6\%}).
+\end{itemize}
+
+\entry{Text-to-SQL with RL}{Qwen3-4B}{\strut}
+\begin{itemize}
+\item Built 9,000+ SFT examples from DeepSeek reasoning traces, kept only those with correct SQL, then QLoRA SFT.
+\item GRPO with an execution reward added \textbf{+10\%} pass@1; \textbf{86.7\%} pass@4 on Spider dev, \textbf{70.7\%} on BIRD dev.
+\end{itemize}
+
+\entry{MiniLLM: Inference Engine from Scratch}{Qwen3-4B FP8}{\lnk{https://github.com/Makireddyvighnesh/mini-inference-engine}{GitHub}}
+\begin{itemize}
+\item Paged KV cache, Triton paged attention, continuous batching and CUDA Graphs on one L4: \textbf{370} vs 229 tok/s (HF).
+\item Prefix cache cut time to first token \textbf{13$\times$}; cost-model chunked prefill cut the worst stall \textbf{19$\times$}.
+\item Fused Triton kernels (RMSNorm, SiLU$\cdot$up, RoPE), bit-identical to PyTorch, made 8K prefill \textbf{23\%} faster.
+\end{itemize}
+
+\section{Education}
+\entry{IIIT Manipur}{B.Tech, Computer Science and Engineering}{Nov 2021 -- Apr 2025}
+
+\end{document}
