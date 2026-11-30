@@ -1,5 +1,5 @@
 \documentclass[a4paper,10pt]{article}
-\usepackage[top=0.45in,bottom=0.4in,left=0.55in,right=0.55in]{geometry}
+\usepackage[top=0.4in,bottom=0.35in,left=0.5in,right=0.5in]{geometry}
 \usepackage{tgtermes}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -8,16 +8,19 @@
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \pagestyle{empty}
+\raggedbottom
 \setlength{\parindent}{0pt}
 \definecolor{sub}{gray}{0.38}
 \definecolor{lnk}{RGB}{30,80,200}
 \newcommand{\secul}[1]{\underline{\MakeUppercase{#1}}}
 \titleformat{\section}{\centering\large\bfseries}{}{0em}{\secul}
 \titlespacing{\section}{0pt}{9pt}{6pt}
-\setlist[itemize]{leftmargin=1.3em,itemsep=0.5pt,topsep=2pt,parsep=0pt,after=\vspace{4pt},label=\textbullet}
-\newcommand{\role}[4]{\textbf{\large #1}\hfill\textbf{#2}\\{\color{sub}\textbf{#3}}\hfill{\color{sub}#4}\vspace{-1pt}}
+\setlist[itemize]{leftmargin=1.3em,itemsep=2.2pt,topsep=3.5pt,parsep=0pt,after=\vspace{6pt},label=\textbullet}
+\newcommand{\role}[4]{\textbf{\large #1}\ {\color{sub}\,|\, \textbf{#3}\ifx&#4&\else, #4\fi}\hfill\textbf{#2}\vspace{-1pt}}
 \newcommand{\proj}[2]{\textbf{\large #1}\hfill{\color{lnk}#2}\vspace{-1pt}}
+\linespread{1.0}
 \begin{document}
+\fontsize{10.2}{12.3}\selectfont
 
 \begin{center}
 {\LARGE\bfseries M. Bala Vighnesh Reddy}\\[3pt]
@@ -25,7 +28,7 @@
 \end{center}
 
 \section{Skills}
-\textbf{Post-training:} GRPO, on-policy distillation, SFT, LoRA/QLoRA, reward design, RL environments, tool use, evals\\
+\setlength{\parskip}{2pt}\textbf{Post-training:} GRPO, on-policy distillation, SFT, LoRA/QLoRA, reward design, RL environments, tool use, evals\\
 \textbf{LLM stack:} PyTorch, Hugging Face, TRL, vLLM, OpenEnv, Triton, FP8/INT8 quantization\\
 \textbf{Engineering:} Python, C/C++, TypeScript, FastAPI, Docker, Git, GCP, Gradio, MongoDB, MySQL\\
 \textbf{Speech \& Vision:} ASR (RNN-T, FastConformer), VAD, WER analysis, ViT, detection, segmentation, pose
@@ -54,26 +57,24 @@
 \section{Projects}
 \proj{Data-Analysis Agent with GRPO (LFM2.5-2.6B)}{\href{https://github.com/Makireddyvighnesh/lfm2.5-data-agent-grpo}{GitHub}}
 \begin{itemize}
-\item Trained LFM2.5-2.6B with GRPO to answer data questions by writing and running code in a sandbox.
-\item LoRA on a frozen FP8 base; vLLM and the trainer shared one L4 GPU, stable for 183 updates.
+\item Trained LFM2.5-2.6B with GRPO to answer data questions by writing and running code in a sandbox; LoRA on a frozen FP8 base, with vLLM and the trainer sharing one L4 GPU.
 \item Wrote the reward so a correct answer always wins, with small bonuses for fewer tool calls and less context.
 \item Penalized calls to tools that don't exist, cutting them from about 3 per rollout to \textbf{0.02}.
-\item On harnesses never trained on, beat the multi-harness baseline at 5$\times$ less context: \textbf{52.0} vs 49.6 (OpenCode), \textbf{54.0} vs 48.8 (Claude Code).
+\item Unseen harnesses, at 5$\times$ less context than the baseline: \textbf{52.0} vs 49.6 (OpenCode), \textbf{54.0} vs 48.8 (Claude Code).
 \end{itemize}
 
 \proj{Telugu RL Environments and Distillation}{\href{https://github.com/Makireddyvighnesh/telugu-rl-envs}{GitHub} \ $|$ \ \href{https://huggingface.co/makireddyvighnesh/Qwen2.5-1.5B-Instruct-telugu-translit-grpo}{Model}}
 \begin{itemize}
 \item Built OpenEnv RL environments for Telugu transliteration, OCR, ASR and translation, with hidden-reference grading and guards against reward hacking.
 \item GRPO on Qwen2.5-1.5B took exact match from 4.6\% to \textbf{29.1\%}, beating a 7B base model (13.7\%).
-\item Distilled it on-policy into Qwen2.5-0.5B (\textbf{24.6\%}); token-level log-prob analysis showed why OPD beats GRPO at small scale.
+\item Distilled it on-policy into Qwen2.5-0.5B (\textbf{24.6\%}); token-level analysis showed why OPD beats GRPO at small scale.
 \end{itemize}
 
 \proj{Text-to-SQL with RL}{}
 \begin{itemize}
 \item Built 9,000+ SFT examples: Spider and BIRD train questions with DeepSeek-generated reasoning.
 \item Kept only the reasoning traces whose SQL was correct, then ran QLoRA SFT on Qwen3-4B.
-\item Trained further with GRPO, rewarding queries that return the right result (\textbf{+10\%} pass@1).
-\item Reached \textbf{86.7\%} pass@4 on Spider dev and \textbf{70.7\%} on BIRD dev.
+\item Trained further with GRPO, rewarding queries that return the right result: \textbf{+10\%} pass@1, reaching \textbf{86.7\%} pass@4 on Spider dev and \textbf{70.7\%} on BIRD dev.
 \end{itemize}
 
 \proj{MiniLLM: LLM Inference Engine from Scratch}{\href{https://github.com/Makireddyvighnesh/mini-inference-engine}{GitHub}}
@@ -81,11 +82,10 @@
 \item Qwen3-4B-FP8 on one L4: paged KV cache, Triton paged-attention, continuous batching, CUDA Graphs.
 \item \textbf{370} tok/s at batch 16 vs 229 for HF \texttt{generate()}; prefix cache cut time-to-first-token \textbf{13$\times$}.
 \item Cost-model-driven chunked prefill cut the worst decode stall \textbf{19$\times$} (3.26\,s to 0.17\,s).
-\item Fused Triton kernels (RMSNorm, SiLU$\cdot$up, RoPE), bit-identical to PyTorch: 8K prefill \textbf{23\%} faster.
-\item Verified every engine token-for-token against Hugging Face.
+\item Fused Triton kernels (RMSNorm, SiLU$\cdot$up, RoPE), bit-identical to PyTorch: 8K prefill \textbf{23\%} faster; token-exact vs HF.
 \end{itemize}
 
 \section{Education}
-\role{IIIT Manipur}{Nov 2021 -- Apr 2025}{B.Tech, Computer Science and Engineering}{}
+\textbf{\large IIIT Manipur}\ {\color{sub}-- B.Tech, Computer Science and Engineering}\hfill\textbf{Nov 2021 -- Apr 2025}
 
 \end{document}
