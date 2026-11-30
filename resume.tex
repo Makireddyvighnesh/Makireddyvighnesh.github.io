@@ -12,8 +12,9 @@
 \setlength{\parindent}{0pt}
 \definecolor{sub}{gray}{0.40}
 \definecolor{lnk}{RGB}{30,80,200}
-\titleformat{\section}{\centering\large\bfseries}{}{0em}{\MakeUppercase}[\vspace{1pt}{\titlerule[0.4pt]}\vspace{4pt}]
-\titlespacing{\section}{0pt}{12pt}{6pt}
+\newcommand{\secul}[1]{\underline{\MakeUppercase{#1}}}
+\titleformat{\section}{\centering\large\bfseries}{}{0em}{\secul}
+\titlespacing{\section}{0pt}{12pt}{8pt}
 \setlist[itemize]{leftmargin=1.4em,itemsep=1.5pt,topsep=3pt,parsep=0pt,after=\vspace{6pt},label=\textbullet}
 \newcommand{\role}[4]{\textbf{\large #1}\hfill\textbf{#2}\\{\color{sub}\textbf{#3}}#4\vspace{-2pt}}
 \newcommand{\proj}[3]{\textbf{\large #1}\ {\color{sub}: #2}\hfill{\color{lnk}#3}\vspace{-2pt}}
