@@ -39,9 +39,9 @@
   </button>
 
   <main>
-    <header class="card intro">
-      <p class="label">Lab notebook · Bala Vighnesh Reddy</p>
-      <h1>Experiments in RL post-training, agents, inference and speech.</h1>
+    <header class="intro">
+      <h1>Bala Vighnesh Reddy</h1>
+      <p class="headline">ML engineer · RL post-training, agents, LLM inference, speech</p>
       <p>I'm an ML engineer at Aiverbalyze, where I train and evaluate speech recognition models and build real-time voice agents. Outside work I run experiments on LLMs, one question at a time, and write down what the numbers say.</p>
       <p class="social">
         <a href="https://github.com/Makireddyvighnesh">github</a>
@@ -52,15 +52,15 @@
       </p>
     </header>
 
-    <article class="card exp latest">
-      <div class="exp-head"><span>EXP-04 · RL · AGENTS</span><span>LFM2.5-2.6B · 1× L4</span></div>
-      <h2 class="exp-title">Data-analysis agent: LFM2.5 + GRPO</h2>
-      <dl class="fields">
-        <dt>Question</dt><dd class="q">Does RL across several agent harnesses transfer to harnesses the model never saw?</dd>
-        <dt>Setup</dt><dd>Each task gives the agent Kaggle data files and a question; it explores them with code in a sandbox and writes one answer, which a grader checks. GRPO with a fresh LoRA on the frozen FP8 base, trained on Pi, mini-swe-agent, Codex CLI and Prime Agent. OpenCode and Claude Code held out. 24k context.</dd>
-        <dt>Result</dt><dd><b class="num">54.0 vs 48.8</b> on held-out Claude Code. Above the reference multi-harness results on all four shared harnesses, within 1-attempt noise (about ±3 points).</dd>
-        <dt>Links</dt><dd class="links"><a href="https://github.com/Makireddyvighnesh/lfm2.5-data-agent-grpo">code + results</a></dd>
-      </dl>
+    <section class="experiments">
+      <h2>Experiments</h2>
+    <article class="exp">
+      <p class="meta"><span class="id">EXP-04</span> RL · agents · LFM2.5-2.6B · 1× L4</p>
+      <h3>Data-analysis agent: LFM2.5 + GRPO</h3>
+      <p class="q">Does RL across several agent harnesses transfer to harnesses the model never saw?</p>
+      <p>Each task gives the agent Kaggle data files and a question; it explores them with code in a sandbox and writes one answer, which a grader checks. GRPO with a fresh LoRA on the frozen FP8 base, trained on Pi, mini-swe-agent, Codex CLI and Prime Agent. OpenCode and Claude Code held out. 24k context.</p>
+      <p class="result"><b class="num">54.0 vs 48.8</b> on held-out Claude Code. Above the reference multi-harness results on all four shared harnesses, within 1-attempt noise (about ±3 points).</p>
+      <p class="links"><a href="https://github.com/Makireddyvighnesh/lfm2.5-data-agent-grpo">code + results</a></p>
       <details class="data">
         <summary>Data and notes</summary>
         <div class="story">
@@ -93,15 +93,13 @@
       </details>
     </article>
 
-    <article class="card exp">
-      <div class="exp-head"><span>EXP-03 · INFERENCE</span><span>Qwen3-4B FP8 · 1× L4</span></div>
-      <h2 class="exp-title">Mini LLM inference engine</h2>
-      <dl class="fields">
-        <dt>Question</dt><dd class="q">What does each serving technique actually fix, measured on the metric it targets?</dd>
-        <dt>Setup</dt><dd>An engine built up from a plain decode loop, one technique at a time: KV cache, continuous batching, paged KV with Triton, CUDA graphs, prefix cache, mixed batching. Checked token for token against Hugging Face.</dd>
-        <dt>Result</dt><dd><b class="num">up to 19×</b> on the targeted metric. 370 tok/s at batch 16 with CUDA Graph decode, against 229 for Hugging Face <code>generate()</code>.</dd>
-        <dt>Links</dt><dd class="links"><a href="https://github.com/Makireddyvighnesh/mini-inference-engine">code + benchmarks</a></dd>
-      </dl>
+    <article class="exp">
+      <p class="meta"><span class="id">EXP-03</span> inference · Qwen3-4B FP8 · 1× L4</p>
+      <h3>Mini LLM inference engine</h3>
+      <p class="q">What does each serving technique actually fix, measured on the metric it targets?</p>
+      <p>An engine built up from a plain decode loop, one technique at a time: KV cache, continuous batching, paged KV with Triton, CUDA graphs, prefix cache, mixed batching. Checked token for token against Hugging Face.</p>
+      <p class="result"><b class="num">up to 19×</b> on the targeted metric. 370 tok/s at batch 16 with CUDA Graph decode, against 229 for Hugging Face <code>generate()</code>.</p>
+      <p class="links"><a href="https://github.com/Makireddyvighnesh/mini-inference-engine">code + benchmarks</a></p>
       <details class="data">
         <summary>Data and notes</summary>
         <div class="story">
@@ -119,15 +117,13 @@
       </details>
     </article>
 
-    <article class="card exp">
-      <div class="exp-head"><span>EXP-02 · RL ENVIRONMENTS</span><span>Qwen2.5-1.5B · 2× T4</span></div>
-      <h2 class="exp-title">Telugu RL environments + GRPO</h2>
-      <dl class="fields">
-        <dt>Question</dt><dd class="q">Can a small model get better at Telugu through an environment I built?</dd>
-        <dt>Setup</dt><dd>OpenEnv environments for transliteration, OCR, ASR and translation, from open datasets (Aksharantar, FLEURS, Samanantar and others). Each grades against a hidden reference and blocks reward hacking: empty, looping or ballooning answers score zero. 1,000 GRPO steps with LoRA.</dd>
-        <dt>Result</dt><dd><b class="num">4.6% → 29.1%</b> exact match on all 10,260 Aksharantar test words.</dd>
-        <dt>Links</dt><dd class="links"><a href="https://github.com/Makireddyvighnesh/telugu-rl-envs">code</a> <a href="https://huggingface.co/makireddyvighnesh/Qwen2.5-1.5B-Instruct-telugu-translit-grpo">model</a></dd>
-      </dl>
+    <article class="exp">
+      <p class="meta"><span class="id">EXP-02</span> RL environments · Qwen2.5-1.5B · 2× T4</p>
+      <h3>Telugu RL environments + GRPO</h3>
+      <p class="q">Can a small model get better at Telugu through an environment I built?</p>
+      <p>OpenEnv environments for transliteration, OCR, ASR and translation, from open datasets (Aksharantar, FLEURS, Samanantar and others). Each grades against a hidden reference and blocks reward hacking: empty, looping or ballooning answers score zero. 1,000 GRPO steps with LoRA.</p>
+      <p class="result"><b class="num">4.6% → 29.1%</b> exact match on all 10,260 Aksharantar test words.</p>
+      <p class="links"><a href="https://github.com/Makireddyvighnesh/telugu-rl-envs">code</a> <a href="https://huggingface.co/makireddyvighnesh/Qwen2.5-1.5B-Instruct-telugu-translit-grpo">model</a></p>
       <details class="data">
         <summary>Data and notes</summary>
         <div class="story">
@@ -148,18 +144,17 @@
       </details>
     </article>
 
-    <article class="card exp">
-      <div class="exp-head"><span>EXP-01 · RL</span><span>Qwen3-4B · QLoRA</span></div>
-      <h2 class="exp-title">Text-to-SQL with SFT + GRPO</h2>
-      <dl class="fields">
-        <dt>Question</dt><dd class="q">SFT writes SQL that looks right. Does an execution reward make it return the right rows?</dd>
-        <dt>Setup</dt><dd>9,000+ chain-of-thought SQL examples generated and validated with DeepSeek, 4-bit QLoRA fine-tuning, then GRPO with a reward that executes each query.</dd>
-        <dt>Result</dt><dd><b class="num">+10%</b> pass@1 over the SFT model. 86.7% pass@4 on Spider, 70.7% on BIRD.</dd>
-      </dl>
+    <article class="exp">
+      <p class="meta"><span class="id">EXP-01</span> RL · Qwen3-4B · QLoRA</p>
+      <h3>Text-to-SQL with SFT + GRPO</h3>
+      <p class="q">SFT writes SQL that looks right. Does an execution reward make it return the right rows?</p>
+      <p>9,000+ chain-of-thought SQL examples generated and validated with DeepSeek, 4-bit QLoRA fine-tuning, then GRPO with a reward that executes each query.</p>
+      <p class="result"><b class="num">+10%</b> pass@1 over the SFT model. 86.7% pass@4 on Spider, 70.7% on BIRD.</p>
     </article>
+    </section>
 
-    <section class="card worklog">
-      <h2 class="label">Work log</h2>
+    <section class="worklog">
+      <h2>Work log</h2>
 
       <details class="log">
         <summary><span class="when">2026–now</span><span><b>ML Engineer, Aiverbalyze.</b> ASR for 12 Indic languages, and a voice-to-voice pipeline under ~1.2 s at p95.</span></summary>
